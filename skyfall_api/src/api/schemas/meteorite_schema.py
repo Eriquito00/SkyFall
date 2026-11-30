@@ -16,6 +16,5 @@ class MeteoriteCreate(BaseModel):
     mass_g: float | None = Field(default=None, alias="mass (g)", ge=0)
     fall: Literal["Fell", "Found"]
     year: float | None = None
-    reclat: float | None = Field(default=None, ge=-90, le=90)
-    reclong: float | None = Field(default=None, ge=-180, le=180)
-    geo_location: str | None = Field(default=None, alias="GeoLocation")
+    reclat: float = Field(ge=-90, le=90)
+    reclong: float = Field(ge=-180, le=180)

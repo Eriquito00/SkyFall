@@ -1,4 +1,10 @@
+from decimal import Decimal
+
 from src.persistence.repository.meteorite_repository import MeteoriteRepository
+
+
+def _format_coordinate(value: float) -> str:
+    return format(Decimal(str(value)).normalize(), "f")
 
 
 class MeteoriteNotFoundError(Exception):
@@ -37,7 +43,14 @@ class MeteoriteService:
         return meteorite
 
     def create_meteorite(self, meteorite: dict) -> dict:
-        return self.repository.create(meteorite)
+        created_meteorite = {
+            **meteorite,
+            "GeoLocation": (
+                f"({_format_coordinate(meteorite['reclat'])}, "
+                f"{_format_coordinate(meteorite['reclong'])})"
+            ),
+        }
+        return self.repository.create(created_meteorite)
 
     def delete_meteorite(self, meteorite_id: int) -> dict:
         meteorite = self.repository.delete_by_id(meteorite_id)
